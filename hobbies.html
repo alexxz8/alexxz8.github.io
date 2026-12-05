@@ -1,99 +1,89 @@
 <!DOCTYPE html>
 <html lang="en">
-<html>
 	<head>
-		<title>Alex Zafra - Personal page</title>
-		<link rel="stylesheet" href="css/style_hobbies.css">
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Hobbies · Alex Zafra</title>
+		<meta name="description" content="What Alex Zafra enjoys outside work: hiking, programming, gym, web development, piano, reading and gaming.">
 
+		<meta property="og:type" content="website">
+		<meta property="og:title" content="Hobbies · Alex Zafra">
+		<meta property="og:description" content="What I enjoy outside work.">
+		<meta property="og:url" content="https://alexzz05.github.io/hobbies.html">
+		<meta property="og:image" content="https://alexzz05.github.io/images/og-image.png">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+		<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+		<link rel="stylesheet" href="css/common.css">
+		<link rel="stylesheet" href="css/style_hobbies.css">
+		<script src="js/site.js" defer></script>
+		<script src="js/hobbies.js" defer></script>
 	</head>
+
 	<body>
 		<header>
-			
-			<h1>Hobbies</h1>
-
-			<nav>
-					<a href="index.html">Home</a>
-					<a href="cv.html">CV</a>
-					<a href="hobbies.html">Hobbies</a>
-					<a href="contact.html">Contact</a>
-					<a href="minigame.html">Minigame</a>
-					<span></span>
+			<a href="index.html" class="logo">Alex Zafra</a>
+			<nav style="--active: 2">
+				<a href="index.html">Home</a>
+				<a href="cv.html">CV</a>
+				<a href="hobbies.html" aria-current="page">Hobbies</a>
+				<a href="contact.html">Contact</a>
+				<span></span>
 			</nav>
-			
 		</header>
 
 		<main>
-				<p class="typing-effect">Here are some of my hobbies</p>
-				<p>Click on each image to view it</p>
-
-		</main>
-	
-		<section id=" image-carroussel">
-		<div class="container">
-			<span class="slider" id="slider1"></span>
-			<span class="slider" id="slider2"></span>
-			<span class="slider" id="slider3"></span>
-			<span class="slider" id="slider4"></span>
-			<span class="slider" id="slider5"></span>
-			<span class="slider" id="slider6"></span>
-			<span class="slider" id="slider7"></span>
-	
-			<div class="imgContainer">
-	
-				<div class="slide_div" id="slide_1">
-					<img src="images/gaming.jpg" alt="" class="img" id="img1">
-					<p class="caption">Gaming</p> 
-					<a href="#slider1" class="button" id="button1"></a>
-			   </div>
-			   <div class="slide_div" id="slide_2">
-					<img src="images/hiking.jpeg" alt="" class="img" id="img2">
-					<p class="caption">Hiking</p> 
-					<a href="#slider2" class="button" id="button2"></a>
-			   </div>
-			   <div class="slide_div" id="slide_3">
-					<img src="images/programming.jpg" alt="" class="img" id="img3">
-					<p class="caption">Programming</p> 
-					<a href="#slider3" class="button" id="button3"></a>
-			   </div>
-			   <div class="slide_div" id="slide_4">
-					<img src="images/gym.jpg" alt="" class="img" id="img4">
-					<p class="caption">Gym</p> 
-					<a href="#slider4" class="button" id="button4"></a>
-			   </div>
-			   <div class="slide_div" id="slide_5">
-					<img src="images/web_development.jpg" alt="" class="img" id="img5">
-					<p class="caption">Web development</p> 
-					<a href="#slider5" class="button" id="button5"></a>
-			   </div>
-			   <div class="slide_div" id="slide_6">
-					<img src="images/piano.jpg" alt="" class="img" id="img6">
-					<p class="caption">Playing the piano</p> 
-					<a href="#slider6" class="button" id="button6"></a>
-			   </div>
-			   <div class="slide_div" id="slide_7">
-					<img src="images/reading.jpg" alt="" class="img" id="img7">
-					<p class="caption">Reading</p> 
-					<a href="#slider7" class="button" id="button7"></a>
-				</div>
-	
-				</div>
-			
+			<div class="intro">
+				<h1 class="typing-effect">Here are some of my hobbies</h1>
+				<p class="hint">Click an image, scroll with the mouse or swipe to browse them</p>
 			</div>
-		</section>
-		
+
+			<section class="carousel" aria-label="Hobbies">
+				<ul class="track">
+					<li class="slide">
+						<button type="button"><img src="images/gaming.webp" alt="Person playing a video game on a TV in a room full of collectibles" width="700" height="1078"></button>
+						<p class="caption">Gaming</p>
+					</li>
+					<li class="slide">
+						<button type="button"><img src="images/hiking.webp" alt="Hiker walking along a wooden path through a forest" width="700" height="1078"></button>
+						<p class="caption">Hiking</p>
+					</li>
+					<li class="slide">
+						<button type="button"><img src="images/programming.webp" alt="C++ code on a dark screen" width="700" height="1078"></button>
+						<p class="caption">Programming</p>
+					</li>
+					<li class="slide">
+						<button type="button"><img src="images/gym.webp" alt="Gym with racks of dumbbells and weight machines" width="700" height="1078"></button>
+						<p class="caption">Gym</p>
+					</li>
+					<li class="slide">
+						<button type="button"><img src="images/web_development.webp" alt="Laptop showing code in an editor" width="700" height="1078"></button>
+						<p class="caption">Web development</p>
+					</li>
+					<li class="slide">
+						<button type="button"><img src="images/piano.webp" alt="Piano with sheet music in warm light" width="700" height="1078"></button>
+						<p class="caption">Playing the piano</p>
+					</li>
+					<li class="slide">
+						<button type="button"><img src="images/reading.webp" alt="Open books and a cup of coffee on a table" width="700" height="1078"></button>
+						<p class="caption">Reading</p>
+					</li>
+				</ul>
+			</section>
+		</main>
+
 		<footer>
-			
+			<p>&copy; <span class="year">2026</span> Alex Zafra</p>
 			<nav>
 				<ul>
 					<li><a href="index.html">Home</a></li>
 					<li><a href="cv.html">CV</a></li>
 					<li><a href="hobbies.html">Hobbies</a></li>
 					<li><a href="contact.html">Contact</a></li>
-					<li><a href="minigame.html">Minigame</a></li>
 				</ul>
 			</nav>
-			
-			<p>2025 &copy Alex Zafra</p>
 		</footer>
 	</body>
 </html>

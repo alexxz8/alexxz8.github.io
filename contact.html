@@ -1,56 +1,88 @@
 <!DOCTYPE html>
 <html lang="en">
-	<head> 
-		<title>Alex Zafra - Personal page</title>
+	<head>
+		<meta charset="UTF-8">
+		<meta name="viewport" content="width=device-width, initial-scale=1">
+		<title>Contact · Alex Zafra</title>
+		<meta name="description" content="Get in touch with Alex Zafra, junior cybersecurity professional in Barcelona.">
+
+		<meta property="og:type" content="website">
+		<meta property="og:title" content="Contact · Alex Zafra">
+		<meta property="og:description" content="Send me a message.">
+		<meta property="og:url" content="https://alexzz05.github.io/contact.html">
+		<meta property="og:image" content="https://alexzz05.github.io/images/og-image.png">
+		<meta name="twitter:card" content="summary_large_image">
+
+		<link rel="icon" href="images/favicon.svg" type="image/svg+xml">
+		<link rel="apple-touch-icon" href="images/apple-touch-icon.png">
+
+		<link rel="stylesheet" href="css/common.css">
 		<link rel="stylesheet" href="css/style_contact.css">
-		<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@700&display=swap" rel="stylesheet">
-		<script type="text/javascript" src="js/contact.js" defer></script>
+		<script src="js/site.js" defer></script>
+		<script src="js/contact.js" defer></script>
 	</head>
-	
+
 	<body>
 		<header>
-			
-			<h1>Contact</h1>
-
-			<nav>
-					<a href="index.html">Home</a>
-					<a href="cv.html">CV</a>
-					<a href="hobbies.html">Hobbies</a>
-					<a href="contact.html">Contact</a>
-					<a href="minigame.html">Minigame</a>
-					<span></span>
+			<a href="index.html" class="logo">Alex Zafra</a>
+			<nav style="--active: 3">
+				<a href="index.html">Home</a>
+				<a href="cv.html">CV</a>
+				<a href="hobbies.html">Hobbies</a>
+				<a href="contact.html" aria-current="page">Contact</a>
+				<span></span>
 			</nav>
 		</header>
 
 		<main>
-			<div class="card">
-			<form id="contact-form">
-				<p><label for="name-field">Name: </label><input type="text" name="name" id="name-field" /></p>
-				<p><label for="password-field">Password: </label><input type="password" name="password" min="1" max="120" id="password-field" /></p>
-				<p><label for="birth-field">Date of birth: </label><input type="date" name="birth-date" id="birth-field" /></p>
-				<p><label for="message-field"></label><textarea name="message" id="message-field" placeholder=" Write your message"></textarea></p>	
-				<p><label for ="checkbox-field"></label><input type="checkbox" name="checkbox" id="checkbox-field" /> Subscribe</p>
-				
-				<p><input type="submit" name="submit" id="submit-field" value="Submit" /></p>
+			<div class="card glow-card">
+				<h1>Get in touch</h1>
+				<p class="intro">Send me a message and I'll get back to you as soon as I can.</p>
 
-			</form>
+				<!-- endpoint de Formspree; js/contact.js lo envía por fetch y muestra el resultado sin salir de la página -->
+				<form id="contact-form" action="https://formspree.io/f/moewqedd" method="POST" novalidate>
+					<div class="field">
+						<label for="name-field">Name</label>
+						<input type="text" name="name" id="name-field" autocomplete="name" required minlength="2" maxlength="60">
+						<small class="error" data-for="name-field"></small>
+					</div>
+
+					<div class="field">
+						<label for="email-field">Email</label>
+						<input type="email" name="email" id="email-field" autocomplete="email" required>
+						<small class="error" data-for="email-field"></small>
+					</div>
+
+					<div class="field">
+						<label for="subject-field">Subject</label>
+						<input type="text" name="_subject" id="subject-field" maxlength="100" placeholder="Optional">
+					</div>
+
+					<div class="field">
+						<label for="message-field">Message</label>
+						<textarea name="message" id="message-field" rows="6" required minlength="10" maxlength="2000" placeholder="Write your message"></textarea>
+						<small class="error" data-for="message-field"></small>
+					</div>
+
+					<!-- anti-spam: los humanos no ven este campo -->
+					<input type="text" name="_gotcha" class="hp" tabindex="-1" autocomplete="off" aria-hidden="true">
+
+					<button type="submit" id="submit-field">Send message</button>
+					<p id="form-status" role="status" aria-live="polite"></p>
+				</form>
 			</div>
-
 		</main>
-		
+
 		<footer>
+			<p>&copy; <span class="year">2026</span> Alex Zafra</p>
 			<nav>
 				<ul>
 					<li><a href="index.html">Home</a></li>
 					<li><a href="cv.html">CV</a></li>
 					<li><a href="hobbies.html">Hobbies</a></li>
 					<li><a href="contact.html">Contact</a></li>
-					<li><a href="minigame.html">Minigame</a></li>
 				</ul>
 			</nav>
-
-			<p>2025 &copy Alex Zafra</p>
 		</footer>
-
-	</body>	
+	</body>
 </html>

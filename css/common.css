@@ -1,0 +1,229 @@
+/* =========================================================================
+   Estilos comunes a todas las páginas: colores, cabecera, menú y pie.
+   Cada página carga este archivo y después el suyo propio.
+   ========================================================================= */
+
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap');
+
+:root {
+    --bg: #0e1014;
+    --bar: #11141a;
+    --panel: #161a23;
+    --panel-2: #1c2130;
+    --line: #262c3b;
+    --text: #e8eaf0;
+    --muted: #9aa3b5;
+    --accent: #2f8fd8;
+    --link: #5cb8ff;
+    --grad: linear-gradient(45deg, #1a1e60, #005b99);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Poppins', sans-serif;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+    background-color: var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+main { flex: 1; }
+
+img { max-width: 100%; }
+
+/*------------------------- HEADER */
+
+header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    width: 100%;
+    padding: 18px clamp(20px, 6vw, 120px);
+    background: var(--bar);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: 600;
+    letter-spacing: .5px;
+    color: #fff;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+/* Menú con indicador deslizante.
+   Cada página indica su pestaña con style="--active: N" (0 = Home ... 3 = Contact). */
+header nav {
+    --active: 0;
+    position: relative;
+    width: 420px;
+    max-width: 100%;
+    height: 50px;
+    background: #1a1f2b;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+}
+
+header nav a {
+    position: relative;
+    flex: 1;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #fff;
+    text-decoration: none;
+    z-index: 1;
+}
+
+header nav span {
+    position: absolute;
+    top: 0;
+    left: calc(var(--active) * 25%);
+    width: 25%;
+    height: 100%;
+    background: var(--grad);
+    border-radius: 8px;
+    transition: left .5s ease;
+}
+
+header nav a:nth-child(1):hover ~ span { left: 0; }
+header nav a:nth-child(2):hover ~ span { left: 25%; }
+header nav a:nth-child(3):hover ~ span { left: 50%; }
+header nav a:nth-child(4):hover ~ span { left: 75%; }
+
+header nav a:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: -2px;
+    border-radius: 8px;
+}
+
+/*------------------------- FOOTER */
+
+footer {
+    background-color: var(--bar);
+    padding: 16px clamp(20px, 4vw, 50px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+footer p {
+    color: #fff;
+    letter-spacing: .5px;
+}
+
+footer nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 10px;
+}
+
+footer nav a {
+    font-size: 17px;
+    color: #fff;
+    text-decoration: none;
+    font-weight: 300;
+    padding: 2px 12px;
+    border-radius: 8px;
+    transition: background .3s;
+}
+
+footer nav a:hover {
+    background: linear-gradient(45deg, #1a1e60, #003f73);
+}
+
+/*------------------------- TÍTULO CON GRADIENTE ANIMADO */
+
+.gradient-title {
+    display: inline-block;
+    background-image: linear-gradient(45deg, #2a6fd6, #4fb3ff, #2a6fd6);
+    background-size: 200% 200%;
+    background-clip: text;
+    -webkit-background-clip: text;
+    color: transparent;
+    animation: wave 8s ease-in-out infinite;
+}
+
+@keyframes wave {
+    0%   { background-position: 200% 0%; }
+    50%  { background-position: 0% 0%; }
+    100% { background-position: 200% 0%; }
+}
+
+/*------------------------- TARJETA CON BORDE ANIMADO (Home y Contact) */
+
+.glow-card {
+    position: relative;
+    background: #1c1f2b;
+    border-radius: 10px;
+}
+
+@property --angle {
+    syntax: "<angle>";
+    initial-value: 0deg;
+    inherits: false;
+}
+
+.glow-card::after,
+.glow-card::before {
+    content: '';
+    position: absolute;
+    inset: -2px;
+    background-image: conic-gradient(from var(--angle), transparent 50%, #1a1e60, #003f73);
+    z-index: -1;
+    border-radius: 12px;
+    animation: spin 2s linear infinite;
+}
+
+.glow-card::before {
+    filter: blur(1.5rem);
+    opacity: .5;
+}
+
+@keyframes spin {
+    from { --angle: 0deg; }
+    to   { --angle: 360deg; }
+}
+
+/*------------------------- RESPONSIVE */
+
+@media (max-width: 760px) {
+    header {
+        flex-direction: column;
+        padding: 14px 16px;
+        gap: 12px;
+    }
+
+    header nav { width: 100%; }
+
+    footer {
+        flex-direction: column;
+        padding: 16px;
+    }
+
+    footer nav ul { justify-content: center; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}

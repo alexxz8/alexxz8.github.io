@@ -1,325 +1,176 @@
+/* =========================================================================
+   Home (index.html). La cabecera, el menú, el pie y la tarjeta con borde
+   animado están en common.css.
+   ========================================================================= */
 
-
-@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap');
-
-
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-    scroll-behavior: smooth;
-    font-family: 'Poppins', sans-serif;
+main {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: clamp(40px, 8vh, 90px) 20px;
 }
 
-/*------------------------- HEADER */
-
-.logo {
-    font-size: 25px;
-    color: #fff;
-    text-decoration: none;
-    font-weight: 600;
-}
-
-header {
-    position: fixed;
-    top: 0;
-    left: 0;
+#about {
     width: 100%;
-    padding: 20px 120px;
-    background: #11141a;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    z-index: 100;
-}
-
-header nav ul {
-    display: flex;
-    list-style: none;
-    justify-content: center;
-    
-}
-
-header nav ul a{
-    margin-right: 2.5px;
-    justify-content: center;
-   
-}
-
-header nav {
-    position: relative;
-    width: 524px;
-    height: 50px;
-    background: #1a1f2b;
-    border-radius: 8px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-
-    height: 50px;
-    display: flex;
-    align-items: center;
-    position: relative;
-}
-nav a {
-    position: relative;
-    display: inline-block;
-    font-size: 1em;
-    color: #fff;
-    text-decoration: none;
-    padding: 0 23px;
-    z-index: 1;
-    transition: color 0.3s ease;
-    flex: 1; /* Asegura que cada enlace tenga el mismo tamaño */
-    text-align: center; /* Centra el texto dentro del enlace */
-
-    height: 100%;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-}
-
-nav span {
-    position: absolute;
-    top: 0;
-    left: 0;
-    width: 95px;
-    height: 100%;
-    background: linear-gradient(45deg, #1a1e60, #005b99);
-    border-radius: 8px;
-    transition: .5s ease;
-    
-}
-
-/* ajustes del indicador nav*/
-nav a:nth-child(1):hover~span {
-    left: 0;
-    width: 100px;
-}
-nav a:nth-child(2):hover~span {
-    left: 97px;
-    width: 100px;
-}
-nav a:nth-child(3):hover~span {
-    left: 195px;
-    width: 110px;
-}
-nav a:nth-child(4):hover~span {
-    left: 298px;
-    width: 115px;
-}
-nav a:nth-child(5):hover~span {
-    left: 413px;
-    width: 110px;
-}
-
-/*------------------------- HEADER nav <a> POSITION*/
-nav a:nth-child(2) {
-    left: 12px;
-}
-
-nav a:nth-child(3) {
-    left: 21px;
-}
-
-nav a:nth-child(4) {
-    left: 17px;
-}
-
-nav a:nth-child(5) {
-    left: 10px;
-}
-
-/*------------------------- BODY*/
-
-body{
-    background-color: #0e1014;
-}
-
-body p{
-    color: white;
-}
-
-/*------------------------- FOOTER HOVER ANIMATION*/
-
-footer nav a:hover{
-    background: linear-gradient(45deg, #1a1e60, #003f73);  /* Gradient */
-    scale: 110%;
-}
-
-/*------------------------- ABOUT CARD content */
-
-#about h2{
-    font-size: 40px;
-    margin-bottom: 10px;
-    margin-top: -40px;
-}
-
-#about h3{
-    font-size: 40px;
-    margin-bottom: 15px;
-    font-weight: normal;
-}
-
-section#about{
-    height: calc(100vh - 60px);
-    display: flex;
-    flex-direction: column;
-    align-items: cennter;
-    justify-content: center;
+    max-width: 900px;
+    padding: clamp(32px, 6vw, 70px) clamp(22px, 6vw, 80px);
     text-align: center;
-    color: white;
-}
-
-#about p{
-    font-size: 20px;
-}
-
-#about em{
-    display: flexbox;
-    margin-right: 3px;
-}
-
-#educational-institution{
-    display: flexbox;
-    margin-left: 3px;
-}
-
-
-#about a, #about a:visited{
-    text-decoration: none;
-    color: #005baF;
-}
-
-#about span{
-    display:block;
-    margin-top:20px;
-    margin-bottom: 45px;
-}
-
-#socials-link ul{
-    display: flex;
-    list-style: none;
-    align-items: center;
-    justify-content: space-between;
-    margin-left: 480px;
-    margin-right: 550px;
-}
-
-#socials-link ul li{
-    display: flex;
-
-}
-
-.github-mark{
-	height: 64px;
-	width: auto;
-}
-
-.linkedin-mark{
-	height: 64px;
-	width: auto;
-}
-/*------------------------- FOOTER */
-
-footer {
-    position: absolute;
-    bottom: 0;
-    width: 100%;
-    margin: 0;
-    height: 5%;
-
-    background-color: #11141a;
-}
-
-footer nav ul {
-    display: flex;
-    list-style: none;
-    justify-content: right;
-    align-items: center;
-    padding-top: 22px;
-    margin-right: 30px;
-}
-
-
-footer nav ul li{
-    margin-right: 10px;
-    justify-content: center;
-   
-}
-
-footer nav a {
-    font-size: 18px;
     color: #fff;
-    text-decoration: none;
-    font-weight: 350;
-    margin-left: 35px;
-    transition: .3s;
-    border-radius: 8px;
-
 }
 
-footer p{
-    display: flex;
-    justify-content: left;
-    margin-left: 50px;
-    margin-top: -22px;
-
-    color: white;
-    letter-spacing: 0.5px;
+#about h1 {
+    font-size: clamp(32px, 5vw, 44px);
+    margin-bottom: 6px;
 }
 
-/*------------------------------------------ ANIMATIONS */
+.headline {
+    font-size: clamp(24px, 4vw, 38px);
+    line-height: 1.3;
+    margin-bottom: 22px;
+}
 
+.headline em { margin-right: 4px; }
 
-/* HOME GLOWING EFFECT CARD */
-
-.card{
+.bio {
+    font-size: clamp(16px, 1.6vw, 19px);
+    line-height: 1.75;
+    color: #d5d9e3;
+    max-width: 68ch;
     margin: 0 auto;
-    padding: 110px;
-    width: 1400px;
-    height: 520px;
-    background: #1c1f2b;
-    text-align: center;
+}
+
+.bio + .bio { margin-top: 14px; }
+
+.facts {
+    margin-top: 24px;
+    font-size: 16px;
+    color: var(--muted);
+    line-height: 1.8;
+}
+
+.facts span { margin: 0 6px; }
+
+#about a {
+    color: var(--link);
+    text-decoration: none;
+}
+
+#about a:hover { text-decoration: underline; }
+
+/*------------------------- CERTIFICACIONES DESTACADAS */
+
+.home-certs {
+    list-style: none;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 14px;
+    max-width: 640px;
+    margin: 20px auto 0;
+    text-align: left;
+}
+
+.home-certs li {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding: 14px 16px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
     border-radius: 10px;
-    position: relative;
-  }
-  
-  @property --angle{
-    syntax: "<angle>";
-    initial-value: 0deg;
-    inherits: false;
-  }
-  
-  .card::after, .card::before{
-    --angle: 0deg;
-    content: '';
-    position: absolute;
-    height: 100%;
-    width: 100%;
-    background-image: conic-gradient(from var(--angle), transparent 50%, #1a1e60, #003f73);
-    top: 50%;
-    left: 50%;
-    translate: -50% -50%;
-    z-index: -1;
-    padding: 2px;
-    border-radius: 10px;
-    animation: 2s spin linear infinite;
-  }
-  .card::before{
-    filter: blur(1.5rem);
-    opacity: 0.5;
-  }
-  
-  @keyframes spin{
-    from{
-      --angle: 0deg;
-    }
-    to{
-      --angle: 360deg;
-    }
-  }
+    transition: border-color .2s;
+}
 
+.home-certs li:hover { border-color: var(--accent); }
 
+.cert-icon {
+    flex: 0 0 32px;
+    height: 32px;
+    display: grid;
+    place-items: center;
+    border-radius: 8px;
+    background: var(--grad);
+    font-weight: 700;
+}
 
+.home-certs strong {
+    display: block;
+    font-size: 15px;
+    font-weight: 600;
+    line-height: 1.35;
+}
 
+.home-certs div span {
+    font-size: 13px;
+    color: var(--muted);
+}
+
+/*------------------------- BOTONES */
+
+.actions {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 26px;
+}
+
+#about .btn {
+    display: inline-block;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: transform .2s ease, filter .2s ease, border-color .2s ease;
+}
+
+#about .btn:hover {
+    transform: translateY(-2px);
+    text-decoration: none;
+}
+
+#about .btn-primary {
+    background: var(--grad);
+    color: #fff;
+}
+
+#about .btn-primary:hover { filter: brightness(1.15); }
+
+#about .btn-ghost {
+    color: var(--text);
+    border: 1px solid var(--line);
+}
+
+#about .btn-ghost:hover { border-color: var(--accent); }
+
+@media (max-width: 760px) {
+    .home-certs { grid-template-columns: 1fr; }
+    .actions .btn { flex: 1 1 100%; text-align: center; }
+}
+
+/*------------------------- REDES */
+
+.socials {
+    list-style: none;
+    display: flex;
+    justify-content: center;
+    gap: 22px;
+    margin-top: 30px;
+}
+
+.socials a {
+    display: block;
+    transition: transform .2s ease, opacity .2s ease;
+    opacity: .9;
+}
+
+.socials a:hover {
+    transform: translateY(-3px);
+    opacity: 1;
+}
+
+.socials img {
+    display: block;
+    height: 52px;
+    width: auto;
+}

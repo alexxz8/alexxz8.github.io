@@ -1,97 +1,83 @@
-let name_field;
-let birthday_field;
-let message_field;
-let checkbox_field;
-let password_field;
-let contact_form;
+// Formulario de contacto: valida en el navegador y envía el mensaje a Formspree
+// (https://formspree.io), que lo reenvía a tu correo. El endpoint está en el
+// atributo action del <form> en contact.html.
 
-document.addEventListener("DOMContentLoaded", (event) => {
-	name_field = document.getElementById("name-field");
-	password_field = document.getElementById("password-field");
-	birthday_field = document.getElementById("birth-field");
-	message_field = document.getElementById("message-field");
-	checkbox_field = document.getElementById("checkbox-field");
-	contact_form = document.getElementById("contact-form");
+document.addEventListener("DOMContentLoaded", () => {
+	const form = document.getElementById("contact-form");
+	const status = document.getElementById("form-status");
+	const button = document.getElementById("submit-field");
 
-	// Elimina el borde si el campo queda vacío
-	function clearBorderOnEmpty(field) {
-		field.addEventListener("input", () => {
-			if (field.value.trim() === "") {
-				field.style.border = "";
-			}
-		});
+	const fields = {
+		"name-field": (v) =>
+			v.length < 2 ? "Please enter your name." :
+			v.length > 60 ? "Name is too long." : "",
+		"email-field": (v) =>
+			v === "" ? "Please enter your email." :
+			!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "Please enter a valid email." : "",
+		"message-field": (v) =>
+			v.length < 10 ? "The message must have at least 10 characters." :
+			v.length > 2000 ? "The message is too long (max 2000)." : "",
+	};
+
+	function validate(id) {
+		const input = document.getElementById(id);
+		const msg = fields[id](input.value.trim());
+		const error = form.querySelector(`.error[data-for="${id}"]`);
+		error.textContent = msg;
+		input.classList.toggle("invalid", msg !== "");
+		input.classList.toggle("valid", msg === "");
+		return msg === "";
 	}
 
-	clearBorderOnEmpty(name_field);
-	clearBorderOnEmpty(password_field);
-	clearBorderOnEmpty(birthday_field);
-	clearBorderOnEmpty(message_field);
-
-	// Checkbox click
-	checkbox_field.addEventListener("click", (event) => {
-		if (event.target.checked) {
-			console.log("Thanks for your soul btw!");
-		} else {
-			console.log("Nooo please");
-		}
+	// Revalida un campo en cuanto el usuario lo corrige
+	Object.keys(fields).forEach((id) => {
+		const input = document.getElementById(id);
+		input.addEventListener("blur", () => { if (input.value) validate(id); });
+		input.addEventListener("input", () => {
+			if (input.classList.contains("invalid")) validate(id);
+		});
 	});
 
-	// Submit form
-	contact_form.addEventListener("submit", (event) => {
-		let send = true;
+	function setStatus(text, type) {
+		status.textContent = text;
+		status.className = type || "";
+	}
 
-		// Name validation
-		if (name_field.value.length <= 2 || name_field.value.length > 32) {
-			send = false;
-			name_field.style.border = "1px solid red";
-		} else {
-			name_field.style.border = "1px solid green";
+	form.addEventListener("submit", async (event) => {
+		event.preventDefault();
+
+		const ok = Object.keys(fields).map(validate).every(Boolean);
+		if (!ok) {
+			setStatus("Please fix the highlighted fields.", "err");
+			form.querySelector(".invalid")?.focus();
+			return;
 		}
 
-		// Password validation
-		if (password_field.value.trim() === "") {
-			send = false;
-			password_field.style.border = "1px solid red";
-		} else {
-			password_field.style.border = "1px solid green";
-		}
+		button.disabled = true;
+		button.textContent = "Sending...";
+		setStatus("");
 
-		// Birthdate validation
-		if (birthday_field.value == "" || birthday_field.value.length != 10) {
-			send = false;
-			birthday_field.style.border = "1px solid red";
-		} else {
-			let date = birthday_field.value.split("-");
-			let year = parseInt(date[0]);
-			let month = parseInt(date[1]);
-			let day = parseInt(date[2]);
+		try {
+			const response = await fetch(form.action, {
+				method: "POST",
+				body: new FormData(form),
+				headers: { Accept: "application/json" },
+			});
 
-			if (isNaN(year) || isNaN(month) || isNaN(day)) {
-				send = false;
-				birthday_field.style.border = "1px solid red";
+			if (response.ok) {
+				form.reset();
+				form.querySelectorAll(".valid").forEach((el) => el.classList.remove("valid"));
+				setStatus("Thanks! Your message has been sent.", "ok");
 			} else {
-				if (year <= 0 || year > 2025 || month <= 0 || month > 12 || day <= 0 || day > 31) {
-					send = false;
-					birthday_field.style.border = "1px solid red";
-				} else {
-					birthday_field.style.border = "1px solid green";
-				}
+				const data = await response.json().catch(() => ({}));
+				const detail = data.errors ? data.errors.map((e) => e.message).join(", ") : "";
+				setStatus("Sorry, the message couldn't be sent. " + detail, "err");
 			}
-		}
-
-		// Message validation
-		if (message_field.value.length < 5 || message_field.value.length > 255) {
-			send = false;
-			message_field.style.border = "1px solid red";
-		} else {
-			let tmp = message_field.value.replace(/'/g, "\\'");
-			message_field.value = tmp;
-			message_field.style.border = "1px solid green";
-		}
-
-		// Cancel submission if errors exist
-		if (!send) {
-			event.preventDefault();
+		} catch (err) {
+			setStatus("Network error. Please check your connection and try again.", "err");
+		} finally {
+			button.disabled = false;
+			button.textContent = "Send message";
 		}
 	});
 });
