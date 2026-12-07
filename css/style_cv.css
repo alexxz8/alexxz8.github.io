@@ -445,6 +445,39 @@
     transform: translateY(-2px);
 }
 
+/*------------------------- SELECTOR DE IDIOMA (EN / ES) */
+
+.lang-switch {
+    position: absolute;
+    top: 18px;
+    right: 18px;
+    z-index: 1;
+    display: flex;
+    padding: 3px;
+    gap: 2px;
+    background: var(--panel-2);
+    border: 1px solid var(--line);
+    border-radius: 99px;
+}
+
+.lang-switch a {
+    padding: 4px 12px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .2s, background .2s;
+}
+
+.lang-switch a:hover { color: var(--text); }
+
+.lang-switch a[aria-current="page"] {
+    background: var(--grad);
+    color: #fff;
+}
+
 /*------------------------- RESPONSIVE */
 
 @media (max-width: 900px) {
@@ -461,6 +494,13 @@
     }
 
     .name { font-size: 36px; }
+
+    /* en pantallas estrechas el selector va en su propia fila, arriba a la derecha */
+    .lang-switch {
+        position: static;
+        justify-self: end;
+        margin-bottom: -24px;
+    }
 }
 
 /*------------------------- IMPRESIÓN / GUARDAR COMO PDF */
@@ -480,7 +520,7 @@
 
     body { background: #fff; color: #111; display: block; }
 
-    header, footer, .cta, .quick-facts .links, .pdf-btn { display: none !important; }
+    header, footer, .cta, .quick-facts .links, .pdf-btn, .lang-switch { display: none !important; }
 
     .cv { padding: 0; max-width: none; }
 
