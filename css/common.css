@@ -61,6 +61,7 @@ header {
     color: #fff;
     text-decoration: none;
     white-space: nowrap;
+    margin-right: auto; /* empuja el menú y el selector de idioma a la derecha */
 }
 
 /* Menú con indicador deslizante.
@@ -109,6 +110,39 @@ header nav a:focus-visible {
     outline: 2px solid var(--link);
     outline-offset: -2px;
     border-radius: 8px;
+}
+
+/* Selector de idioma (EN / ES): cada idioma tiene sus propias páginas */
+.lang-switch {
+    display: flex;
+    flex-shrink: 0;
+    padding: 3px;
+    gap: 2px;
+    background: #1a1f2b;
+    border-radius: 99px;
+}
+
+.lang-switch a {
+    padding: 5px 12px;
+    border-radius: 99px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1px;
+    color: var(--muted);
+    text-decoration: none;
+    transition: color .2s, background .2s;
+}
+
+.lang-switch a:hover { color: #fff; }
+
+.lang-switch a[aria-current="page"] {
+    background: var(--grad);
+    color: #fff;
+}
+
+.lang-switch a:focus-visible {
+    outline: 2px solid var(--link);
+    outline-offset: 2px;
 }
 
 /*------------------------- FOOTER */
@@ -204,13 +238,20 @@ footer nav a:hover {
 /*------------------------- RESPONSIVE */
 
 @media (max-width: 760px) {
+    /* móvil: logo y selector de idioma arriba, menú debajo a todo el ancho */
     header {
-        flex-direction: column;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        align-items: center;
         padding: 14px 16px;
         gap: 12px;
     }
 
-    header nav { width: 100%; }
+    header nav {
+        grid-column: 1 / -1;
+        order: 3;
+        width: 100%;
+    }
 
     footer {
         flex-direction: column;

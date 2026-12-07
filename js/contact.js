@@ -7,16 +7,49 @@ document.addEventListener("DOMContentLoaded", () => {
 	const status = document.getElementById("form-status");
 	const button = document.getElementById("submit-field");
 
+	// Textos en el idioma de la página (<html lang="en"> o <html lang="es">)
+	const TEXT = {
+		en: {
+			nameShort: "Please enter your name.",
+			nameLong: "Name is too long.",
+			emailEmpty: "Please enter your email.",
+			emailBad: "Please enter a valid email.",
+			msgShort: "The message must have at least 10 characters.",
+			msgLong: "The message is too long (max 2000).",
+			fix: "Please fix the highlighted fields.",
+			sending: "Sending...",
+			send: "Send message",
+			ok: "Thanks! Your message has been sent.",
+			fail: "Sorry, the message couldn't be sent. ",
+			network: "Network error. Please check your connection and try again.",
+		},
+		es: {
+			nameShort: "Escribe tu nombre.",
+			nameLong: "El nombre es demasiado largo.",
+			emailEmpty: "Escribe tu email.",
+			emailBad: "Escribe un email válido.",
+			msgShort: "El mensaje debe tener al menos 10 caracteres.",
+			msgLong: "El mensaje es demasiado largo (máx. 2000).",
+			fix: "Revisa los campos marcados.",
+			sending: "Enviando...",
+			send: "Enviar mensaje",
+			ok: "¡Gracias! Tu mensaje se ha enviado.",
+			fail: "Lo siento, no se ha podido enviar el mensaje. ",
+			network: "Error de red. Comprueba tu conexión e inténtalo de nuevo.",
+		},
+	};
+	const t = TEXT[document.documentElement.lang] || TEXT.en;
+
 	const fields = {
 		"name-field": (v) =>
-			v.length < 2 ? "Please enter your name." :
-			v.length > 60 ? "Name is too long." : "",
+			v.length < 2 ? t.nameShort :
+			v.length > 60 ? t.nameLong : "",
 		"email-field": (v) =>
-			v === "" ? "Please enter your email." :
-			!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? "Please enter a valid email." : "",
+			v === "" ? t.emailEmpty :
+			!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? t.emailBad : "",
 		"message-field": (v) =>
-			v.length < 10 ? "The message must have at least 10 characters." :
-			v.length > 2000 ? "The message is too long (max 2000)." : "",
+			v.length < 10 ? t.msgShort :
+			v.length > 2000 ? t.msgLong : "",
 	};
 
 	function validate(id) {
@@ -48,13 +81,13 @@ document.addEventListener("DOMContentLoaded", () => {
 
 		const ok = Object.keys(fields).map(validate).every(Boolean);
 		if (!ok) {
-			setStatus("Please fix the highlighted fields.", "err");
+			setStatus(t.fix, "err");
 			form.querySelector(".invalid")?.focus();
 			return;
 		}
 
 		button.disabled = true;
-		button.textContent = "Sending...";
+		button.textContent = t.sending;
 		setStatus("");
 
 		try {
@@ -67,17 +100,17 @@ document.addEventListener("DOMContentLoaded", () => {
 			if (response.ok) {
 				form.reset();
 				form.querySelectorAll(".valid").forEach((el) => el.classList.remove("valid"));
-				setStatus("Thanks! Your message has been sent.", "ok");
+				setStatus(t.ok, "ok");
 			} else {
 				const data = await response.json().catch(() => ({}));
 				const detail = data.errors ? data.errors.map((e) => e.message).join(", ") : "";
-				setStatus("Sorry, the message couldn't be sent. " + detail, "err");
+				setStatus(t.fail + detail, "err");
 			}
 		} catch (err) {
-			setStatus("Network error. Please check your connection and try again.", "err");
+			setStatus(t.network, "err");
 		} finally {
 			button.disabled = false;
-			button.textContent = "Send message";
+			button.textContent = t.send;
 		}
 	});
 });

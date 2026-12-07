@@ -9,6 +9,7 @@ document.addEventListener("DOMContentLoaded", () => {
 	if (typing) {
 		const measure = () => {
 			typing.style.setProperty("--typing-width", typing.scrollWidth + 4 + "px");
+			typing.style.setProperty("--steps", typing.textContent.trim().length); // un paso por letra
 		};
 		measure();
 		typing.style.animation = "none"; // reinicia la animación con el ancho ya calculado
